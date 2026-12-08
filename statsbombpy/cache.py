@@ -12,3 +12,11 @@ session = CachedSession(
     backend="sqlite",
     expire_after=CACHED_CALLS_SECS,
 )
+
+
+def reset_connection_pools():
+    """Discard inherited connections when a competition worker starts."""
+    # Keep the session configuration and cached responses, but never share a
+    # live HTTP connection between the parent and a forked worker.
+    for adapter in session.adapters.values():
+        adapter.close()

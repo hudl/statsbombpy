@@ -5,6 +5,7 @@ from typing import Union
 import pandas as pd
 
 from statsbombpy import api_client, public
+from statsbombpy.cache import reset_connection_pools
 from statsbombpy.config import DEFAULT_CREDS, MAX_CONCURRENCY
 from statsbombpy.helpers import (filter_and_group_events,
                                  merge_events_and_frames, reduce_events,
@@ -202,7 +203,7 @@ def competition_events(
         include_360_metrics=include_360_metrics,
         version=version,
     )
-    with Pool(MAX_CONCURRENCY) as p:
+    with Pool(MAX_CONCURRENCY, initializer=reset_connection_pools) as p:
         matches_events = p.map(
             events_call,
             matches(c["competition_id"], c["season_id"], fmt="dict", creds=creds),
@@ -283,7 +284,7 @@ def competition_frames(
         creds=creds,
         version=version,
     )
-    with Pool(MAX_CONCURRENCY) as p:
+    with Pool(MAX_CONCURRENCY, initializer=reset_connection_pools) as p:
         competition_frames = p.map(
             frames_call,
             matches(c["competition_id"], c["season_id"], fmt="dict", creds=creds),

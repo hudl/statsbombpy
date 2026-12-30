@@ -37,6 +37,9 @@ def matches(
     else:
         matches = public.matches(competition_id, season_id)
     if fmt == "dataframe":
+        if not matches:
+            # a season whose fixtures are not published yet
+            return pd.DataFrame()
         home_managers = [
             (
                 ", ".join(

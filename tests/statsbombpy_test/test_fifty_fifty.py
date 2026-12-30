@@ -55,7 +55,7 @@ class TestFiftyFiftyEvents(TestCase):
             # Response.json() decodes fresh records for each call.
             return self.response
 
-        get_patch = patch("statsbombpy.public.req.get", side_effect=get_response)
+        get_patch = patch("statsbombpy.public.session.get", side_effect=get_response)
         get_patch.start()
         self.addCleanup(get_patch.stop)
         warning_context = warnings.catch_warnings()
